@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Team | Team Garuda</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            garuda: {
+              orange: '#E58A3C',
+              orangeHover: '#D4792B',
+              navy: '#1B2330',
+              slateBlue: '#3B6282',
+              heroBg: '#F4F6F8',
+              cardPlaceholder: '#DCE4EC',
+              footerBg: '#24282E',
+              muted: '#6B7280',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1B2330;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .card-transition {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .card-transition:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px -8px rgba(27, 35, 48, 0.09);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-white">
+
+  <!-- ==================== 1. HEADER / NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-gray-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a class="logo" href="index.html">
+<span>TEAM <b>GARUDA</b></span></a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-[13.5px] font-medium text-gray-600">
+        <a href="index.html" class="hover:text-garuda-navy transition-colors">Home</a>
+        <a href="about.html" class="hover:text-garuda-navy transition-colors">About</a>
+        <a href="services.html" class="hover:text-garuda-navy transition-colors">Services</a>
+        <a href="portfolio.html" class="hover:text-garuda-navy transition-colors">Portfolio</a>
+        <!--<a href="testimonials.html" class="hover:text-garuda-navy transition-colors">Testimonials</a>-->
+        <a href="blog.html" class="hover:text-garuda-navy transition-colors">Blog</a>
+        <a href="team.html" class="text-garuda-navy font-semibold relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-garuda-orange after:rounded-full">Our Team</a>
+        <a href="contact.html" class="hover:text-garuda-navy transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right CTA & Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="contact.html" class="inline-flex items-center gap-1.5 bg-garuda-orange hover:bg-garuda-orangeHover text-white text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-md shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow">
+          <span>Let's Talk</span>
+          <span aria-hidden="true" class="text-sm leading-none">↗</span>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-md text-gray-600 hover:text-garuda-navy hover:bg-gray-100 focus:outline-none">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-gray-200 px-6 py-4 space-y-2.5 text-sm font-medium text-gray-600">
+      <a href="#" class="block py-1.5 hover:text-garuda-navy">Home</a>
+      <a href="#" class="block py-1.5 hover:text-garuda-navy">About</a>
+      <a href="#" class="block py-1.5 hover:text-garuda-navy">Services</a>
+      <a href="#" class="block py-1.5 hover:text-garuda-navy">Portfolio</a>
+      <a href="#" class="block py-1.5 hover:text-garuda-navy">Testimonials</a>
+      <a href="#" class="block py-1.5 hover:text-garuda-navy">Blog</a>
+      <a href="#" class="block py-1.5 text-garuda-orange font-semibold">Our Team</a>
+      <a href="#" class="block py-1.5 hover:text-garuda-navy">Contact</a>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-grow">
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-5 sm:pt-7">
+      <div class="bg-garuda-heroBg rounded-xl px-6 py-12 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+        
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="text-xs text-gray-400 font-medium mb-6">
+          <ol class="flex items-center space-x-1.5">
+            <li><a href="#" class="hover:text-gray-600 transition-colors">Home</a></li>
+            <li><span>/</span></li>
+            <li class="text-gray-500">Our Team</li>
+          </ol>
+        </nav>
+
+        <!-- Eyebrow Tag -->
+        <p class="text-[11px] sm:text-xs font-bold tracking-[0.16em] uppercase text-garuda-orange mb-3">
+          MEET THE PEOPLE
+        </p>
+
+        <!-- Main Heading -->
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.12] uppercase mb-5">
+          <span class="block text-garuda-navy">FIVE PEOPLE.</span>
+          <span class="block text-garuda-slateBlue">ONE TEAM GARUDA.</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="text-sm sm:text-base text-gray-500 max-w-xl leading-relaxed">
+          A collaborative team bringing together creative thinking, digital skills and a shared commitment to helping businesses grow.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- ==================== 3. TEAM GRID SECTION ==================== -->
+    <!--
+      DEVELOPER GUIDE — HOW TO ADD YOUR TEAM PHOTOS:
+      1. Create an "images" folder next to this HTML file (e.g. /images/).
+      2. Place your 5 team photos inside that folder using the exact filenames below,
+         OR update each <img> src="..." attribute directly to match your image paths/URLs:
+           - images/samith-lakshan.jpg
+           - images/gihan-madushanka.jpg
+           - images/naveen-liyanaarachchi.jpg
+           - images/nipun-kaveesha.jpg
+           - images/kenula-kavindu.jpg
+      3. Recommended photo aspect ratio: 4:3 portrait/headshot (e.g., 800x600px).
+         If a local file isn't added yet, a clean placeholder card will display automatically.
+    -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16">
+      <!-- 3-Column Responsive Grid (3 cards on top row, 2 cards on bottom row) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
+
+        <!-- ==================== TEAM MEMBER 01 ==================== -->
+        <article class="card-transition bg-white rounded-xl border border-gray-200/80 overflow-hidden flex flex-col shadow-2xs">
+          <div class="relative aspect-[4/3] w-full bg-garuda-cardPlaceholder overflow-hidden group">
+            <!-- Replace src with your local photo path or hosted image URL -->
+            <img
+              src="img/samith.jpeg"
+              alt="Samith Lakshan - Co-Founder | Content Strategist"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            />
+            <!-- Clean fallback shown only until images/samith-lakshan.jpg is added to your folder -->
+            <div style="display: none;" class="w-full h-full flex-col items-center justify-center text-center p-6 select-none bg-garuda-cardPlaceholder">
+              <span class="font-display text-xl font-bold text-garuda-slateBlue/70">SL</span>
+              <span class="mt-1.5 text-[11px] font-mono text-garuda-slateBlue/70">img/samith.jpeg</span>
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-6 bg-white flex-grow flex flex-col justify-between">
+            <div>
+              <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-garuda-orange mb-1.5">
+                TEAM MEMBER 01
+              </p>
+              <h2 class="font-display text-base sm:text-[17px] font-bold text-garuda-navy leading-snug">
+                Samith Lakshan
+              </h2>
+              <p class="text-xs text-gray-500 mt-1">
+                Co-Founder | Content Strategist
+              </p>
+            </div>
+            <!-- Optional Location Tag (Edit or remove as needed) -->
+            <div class="mt-3.5 pt-2.5 border-t border-gray-100 flex items-center gap-1.5 text-[11px] text-gray-400">
+			<span>Developing content ideas, planning campaigns, and creating meaningful brand stories.</span>
+              
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================== TEAM MEMBER 02 ==================== -->
+        <article class="card-transition bg-white rounded-xl border border-gray-200/80 overflow-hidden flex flex-col shadow-2xs">
+          <div class="relative aspect-[4/3] w-full bg-garuda-cardPlaceholder overflow-hidden group">
+            <!-- Replace src with your local photo path or hosted image URL -->
+            <img
+              src="img/gihan.jpeg"
+              alt="Gihan Madushanka - Co-Founder | Digital Strategist"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            />
+            <!-- Clean fallback shown only until images/gihan-madushanka.jpg is added to your folder -->
+            <div style="display: none;" class="w-full h-full flex-col items-center justify-center text-center p-6 select-none bg-garuda-cardPlaceholder">
+              <span class="font-display text-xl font-bold text-garuda-slateBlue/70">GM</span>
+              <span class="mt-1.5 text-[11px] font-mono text-garuda-slateBlue/70">images/gihan-madushanka.jpg</span>
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-6 bg-white flex-grow flex flex-col justify-between">
+            <div>
+              <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-garuda-orange mb-1.5">
+                TEAM MEMBER 02
+              </p>
+              <h2 class="font-display text-base sm:text-[17px] font-bold text-garuda-navy leading-snug">
+                Gihan Madushanka
+              </h2>
+              <p class="text-xs text-gray-500 mt-1">
+                Co-Founder | Digital Strategist
+              </p>
+            </div>
+            <!-- Optional Location Tag (Edit or remove as needed) -->
+            <div class="mt-3.5 pt-2.5 border-t border-gray-100 flex items-center gap-1.5 text-[11px] text-gray-400">
+              
+              <span>Planning digital strategies, identifying opportunities, and helping brands grow online.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================== TEAM MEMBER 03 ==================== -->
+        <article class="card-transition bg-white rounded-xl border border-gray-200/80 overflow-hidden flex flex-col shadow-2xs">
+          <div class="relative aspect-[4/3] w-full bg-garuda-cardPlaceholder overflow-hidden group">
+            <!-- Replace src with your local photo path or hosted image URL -->
+            <img
+              src="img/naveen.jpeg"
+              alt="Naveen Liyanaarachchi - Digital Marketing Specialist"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            />
+            <!-- Clean fallback shown only until images/naveen-liyanaarachchi.jpg is added to your folder -->
+            <div style="display: none;" class="w-full h-full flex-col items-center justify-center text-center p-6 select-none bg-garuda-cardPlaceholder">
+              <span class="font-display text-xl font-bold text-garuda-slateBlue/70">NL</span>
+              <span class="mt-1.5 text-[11px] font-mono text-garuda-slateBlue/70">img/naveen.jpeg</span>
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-6 bg-white flex-grow flex flex-col justify-between">
+            <div>
+              <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-garuda-orange mb-1.5">
+                TEAM MEMBER 03
+              </p>
+              <h2 class="font-display text-base sm:text-[17px] font-bold text-garuda-navy leading-snug">
+                Naveen Liyanaarachchi
+              </h2>
+              <p class="text-xs text-gray-500 mt-1">
+                Digital Marketing Specialist
+              </p>
+            </div>
+            <!-- Optional Location Tag (Edit or remove as needed) -->
+            <div class="mt-3.5 pt-2.5 border-t border-gray-100 flex items-center gap-1.5 text-[11px] text-gray-400">
+              <span>Managing social media, digital campaigns, and online marketing activities.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================== TEAM MEMBER 04 ==================== -->
+        <article class="card-transition bg-white rounded-xl border border-gray-200/80 overflow-hidden flex flex-col shadow-2xs">
+          <div class="relative aspect-[4/3] w-full bg-garuda-cardPlaceholder overflow-hidden group">
+            <!-- Replace src with your local photo path or hosted image URL -->
+            <img
+              src="img/nipun.jpeg"
+              alt="Nipun Kaveesha - Videographer"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            />
+            <!-- Clean fallback shown only until images/nipun-kaveesha.jpg is added to your folder -->
+            <div style="display: none;" class="w-full h-full flex-col items-center justify-center text-center p-6 select-none bg-garuda-cardPlaceholder">
+              <span class="font-display text-xl font-bold text-garuda-slateBlue/70">NK</span>
+              <span class="mt-1.5 text-[11px] font-mono text-garuda-slateBlue/70">img/nipun.jpeg</span>
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-6 bg-white flex-grow flex flex-col justify-between">
+            <div>
+              <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-garuda-orange mb-1.5">
+                TEAM MEMBER 04
+              </p>
+              <h2 class="font-display text-base sm:text-[17px] font-bold text-garuda-navy leading-snug">
+                Nipun Kaveesha
+              </h2>
+              <p class="text-xs text-gray-500 mt-1">
+                Videographer
+              </p>
+            </div>
+            <!-- Optional Location Tag (Edit or remove as needed) -->
+            <div class="mt-3.5 pt-2.5 border-t border-gray-100 flex items-center gap-1.5 text-[11px] text-gray-400">
+              
+              <span>Capturing and editing engaging videos that bring brands and stories to life.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================== TEAM MEMBER 05 ==================== -->
+        <article class="card-transition bg-white rounded-xl border border-gray-200/80 overflow-hidden flex flex-col shadow-2xs">
+          <div class="relative aspect-[4/3] w-full bg-garuda-cardPlaceholder overflow-hidden group">
+            <!-- Replace src with your local photo path or hosted image URL -->
+            <img
+              src="img/kenula.jpeg"
+              alt="Kenula Kavindu - Graphic Designer"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            />
+            <!-- Clean fallback shown only until images/kenula-kavindu.jpg is added to your folder -->
+            <div style="display: none;" class="w-full h-full flex-col items-center justify-center text-center p-6 select-none bg-garuda-cardPlaceholder">
+              <span class="font-display text-xl font-bold text-garuda-slateBlue/70">KK</span>
+              <span class="mt-1.5 text-[11px] font-mono text-garuda-slateBlue/70">img/kenula-kavindu.jpg</span>
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-6 bg-white flex-grow flex flex-col justify-between">
+            <div>
+              <p class="text-[10px] font-bold tracking-[0.14em] uppercase text-garuda-orange mb-1.5">
+                TEAM MEMBER 05
+              </p>
+              <h2 class="font-display text-base sm:text-[17px] font-bold text-garuda-navy leading-snug">
+                Kenula Kavindu
+              </h2>
+              <p class="text-xs text-gray-500 mt-1">
+                Graphic Designer
+              </p>
+            </div>
+            <!-- Optional Location Tag (Edit or remove as needed) -->
+            <div class="mt-3.5 pt-2.5 border-t border-gray-100 flex items-center gap-1.5 text-[11px] text-gray-400">
+            
+              <span>Creating attractive visuals and designs that communicate each brand's identity.</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 4. FOOTER ==================== -->
+  <footer id="contact" class="bg-garuda-footerBg text-gray-300 mt-8">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 pt-14 pb-10">
+      
+      <!-- 4-Column Footer Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-gray-700/80">
+        
+        <!-- Column 1: Brand & Mission -->
+        <div class="space-y-4">
+          <a href="#" class="inline-block font-display text-sm tracking-wider uppercase text-white font-extrabold">
+            TEAM <span class="text-garuda-orange">GARUDA</span>
+          </a>
+          <p class="text-xs text-gray-400 leading-relaxed max-w-xs">
+            We help hotels, villas and tourism businesses build a stronger digital presence through creative marketing.
+          </p>
+        </div>
+
+        <!-- Column 2: Explore -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Explore</h3>
+          <ul class="space-y-2.5 text-xs text-gray-400">
+            <li><a href="about.html" class="hover:text-white transition-colors">About us</a></li>
+            <li><a href="services.html" class="hover:text-white transition-colors">Our services</a></li>
+            <li><a href="portfolio.html" class="hover:text-white transition-colors">Portfolio</a></li>
+            <li><a href="blog.html" class="hover:text-white transition-colors">Blog &amp; insights</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Services -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Services</h3>
+          <ul class="space-y-2.5 text-xs text-gray-400">
+            <li><a href="services.html" class="hover:text-white transition-colors">Social media</a></li>
+            <li><a href="services.html" class="hover:text-white transition-colors">Content creation</a></li>
+            <li><a href="services.html" class="hover:text-white transition-colors">Digital advertising</a></li>
+            <li><a href="services.html" class="hover:text-white transition-colors">Web &amp; SEO</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Get in touch -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Get in touch</h3>
+          <ul class="space-y-2.5 text-xs text-gray-400">
+            <li>
+              <a href="mailto:teamgarudaofficial4@gmail.com" class="hover:text-garuda-orange transition-colors break-all">
+                teamgarudaofficial4@gmail.com
+              </a>
+            </li>
+            <li><a href="contact.html" class="hover:text-white transition-colors">Contact form</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Instagram</a></li>
+            <li><a href="https://www.facebook.com/bysamith/" class="hover:text-white transition-colors">Facebook</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-gray-400">
+        <p>© 2026 Team Garuda. All rights reserved.</p>
+        <p class="text-gray-400">Digital creativity. Real business growth.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MINIMAL MOBILE MENU SCRIPT ==================== -->
+  <script>
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
